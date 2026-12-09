@@ -1534,56 +1534,6 @@
       background: #efe8da;
     }
 
-    #mobileStickerPreview {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
-      background: rgba(5, 10, 13, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-    #mobileStickerPreview.open { display: flex; }
-    .mobile-sticker-sheet {
-      position: relative;
-      width: min(78vw, 300px);
-      max-height: 76vh;
-      padding: 16px 16px 10px;
-      border-radius: 28px;
-      background: #fffdf7;
-      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.5);
-      text-align: center;
-    }
-    #mobileStickerPreviewImg {
-      display: block;
-      width: 100%;
-      max-height: min(58vh, 310px);
-      object-fit: contain;
-    }
-    #mobileStickerPreviewClose {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 50%;
-      background: rgba(25, 30, 31, 0.1);
-      color: #26322d;
-      font-size: 26px;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .mobile-sticker-hint {
-      display: block;
-      color: #68716d;
-      font-size: 12px;
-      line-height: 1.4;
-    }
-
     @media (max-width: 880px) {
       #editorialPlaque {
         display: none;
@@ -1657,14 +1607,6 @@
   <div id="vignetteOverlay"></div>
   <div id="filmGrainOverlay" aria-hidden="true"></div>
   <canvas id="overlayFxCanvas"></canvas>
-  <div id="mobileStickerPreview" role="dialog" aria-modal="true" aria-label="小女生贴纸大图" aria-hidden="true">
-    <div class="mobile-sticker-sheet">
-      <button id="mobileStickerPreviewClose" type="button" aria-label="关闭贴纸大图">×</button>
-      <img id="mobileStickerPreviewImg" alt="小女生贴纸" src="assets/girl-neutral.png" />
-      <span class="mobile-sticker-hint">轻点空白处关闭</span>
-    </div>
-  </div>
-
   <!-- Hidden 1:1 Reference Mochi Frog 9-Angle Turntable & Dispenser Nozzle Assets -->
   <div id="mochiSpriteVault" hidden aria-hidden="true">
     <img id="sp-back" data-turn-idx="0" alt="" src="assets/girl-neutral.png" />
@@ -4087,28 +4029,7 @@
         spawnStardustBurst(wp, 16, Math.random() > 0.5);
         SoundEngine.playFoley('bounce', item.hNorm);
         SoundEngine.playFoley('celesta', item.hNorm);
-        if (window.innerWidth <= 680 || (window.innerWidth <= 1200 && window.innerHeight <= 500)) {
-          const preview = document.getElementById('mobileStickerPreview');
-          const previewImg = document.getElementById('mobileStickerPreviewImg');
-          previewImg.src = (SKIN_IMGS[state.mood] || SKIN_IMGS.smirk).src;
-          preview.classList.add('open');
-          preview.setAttribute('aria-hidden', 'false');
-          document.getElementById('mobileStickerPreviewClose').focus();
-        }
       }
-
-      const mobileStickerPreview = document.getElementById('mobileStickerPreview');
-      function closeMobileStickerPreview() {
-        mobileStickerPreview.classList.remove('open');
-        mobileStickerPreview.setAttribute('aria-hidden', 'true');
-      }
-      document.getElementById('mobileStickerPreviewClose').addEventListener('click', closeMobileStickerPreview);
-      mobileStickerPreview.addEventListener('click', (e) => {
-        if (e.target === mobileStickerPreview) closeMobileStickerPreview();
-      });
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeMobileStickerPreview();
-      });
 
       function syncNavigationUI() {
         document.querySelectorAll('.spatial-mode-btn').forEach((btn) => {
